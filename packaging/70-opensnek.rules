@@ -1,0 +1,56 @@
+# Lets the person logged in at this computer change settings on supported Razer devices with OpenSnek.
+# Only the channels OpenSnek uses are opened: the one that carries settings and, on some mice, in01,
+# which reports the DPI button. Bluetooth mice need no rule. Made by packaging/make_rules.py.
+# Razer Basilisk V3 X HyperSpeed
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00B9*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00B9*in01", TAG+="uaccess"
+# Razer Basilisk V3
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0099*in01", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0099*in03", TAG+="uaccess"
+# Razer Basilisk V3 Pro
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00AA*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00AA*in01", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00AB*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00AB*in01", TAG+="uaccess"
+# Razer Basilisk V3 35K
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00CB*in01", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00CB*in03", TAG+="uaccess"
+# Razer Basilisk V3 Pro 35K Phantom Green Edition
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00D6*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00D6*in01", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00D7*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00D7*in01", TAG+="uaccess"
+# Razer Basilisk V4 HyperSpeed
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00EA*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00EA*in03", TAG+="uaccess"
+# Razer Basilisk V4 HyperSpeed
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00EB*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00EB*in03", TAG+="uaccess"
+# Razer Basilisk Mobile
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00D3*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00D4*in00", TAG+="uaccess"
+# Razer Naga Pro
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p008F*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0090*in00", TAG+="uaccess"
+# Razer Naga V2 Pro
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00A7*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00A8*in00", TAG+="uaccess"
+# Razer Naga V2 HyperSpeed
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00B4*in00", TAG+="uaccess"
+# Razer Naga V3 Pro
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00E7*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00E7*in03", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00E8*in00", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00E8*in03", TAG+="uaccess"
+# Razer Basilisk
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0064*in00", TAG+="uaccess"
+# Razer Lancehead Tournament Edition
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0060*in00", TAG+="uaccess"
+# Razer Huntsman Mini
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0257*in02", TAG+="uaccess"
+# Razer Tartarus Pro
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p0244*in02", TAG+="uaccess"
+# Razer Mouse Dock
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p007E*in00", TAG+="uaccess"
+# Razer Mouse Dock Pro
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{modalias}=="usb:v1532p00A4*in00", TAG+="uaccess"

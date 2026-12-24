@@ -1,0 +1,95 @@
+/* Colours, sizes and spacing follow OpenSnek's SwiftUI views. */
+window.opensnek, .quick-panel { color: white; font-family: "SF Pro Rounded", "Nunito", "Cantarell", "Adwaita Sans", sans-serif; font-size: 13px; }
+window.opensnek { background: linear-gradient(to bottom right, #0E1218, #121D15); }
+.sidebar { margin: 6px; border-radius: 14px; background: linear-gradient(200deg, #102532 25%, #15302c 60%, #223319); }
+.app-title { font-size: 19px; font-weight: 800; }
+.caps { font-size: 10px; font-weight: 700; color: alpha(white, 0.62); letter-spacing: 0.4px; }
+.device-row { padding: 8px 9px; border-radius: 10px; background: alpha(white, 0.16); border: 1px solid alpha(white, 0.30); font-size: 11px; font-weight: 700; box-shadow: none; color: white; }
+.device-row.inactive { background: alpha(white, 0.04); border-color: alpha(white, 0.10); }
+.transport { min-width: 44px; padding: 3px 0; border-radius: 99px; background: alpha(black, 0.30); border: 1px solid alpha(#9BEA5D, 0.70); color: #B8FF73; font-size: 11px; font-weight: 800; }
+.transport.bluetooth { border-color: alpha(#7DE4FF, 0.70); color: #7DE4FF; }
+.pill.bluetooth { background: #7DE4FF; }
+button.soft.on { background: #0A84FF; }
+.device-title { font-size: 32px; font-weight: 800; }
+.battery { font-size: 24px; font-weight: 800; }
+.battery.small { font-size: 12px; }
+.low { color: #FF5C63; }
+.pill { padding: 4px 10px; border-radius: 99px; background: #A8F46A; color: alpha(black, 0.78); font-size: 11px; font-weight: 700; }
+.badge { padding: 4px 11px; border-radius: 99px; background: alpha(white, 0.08); border: 1px solid alpha(white, 0.18); font-size: 11px; font-weight: 800; }
+.dot { min-width: 9px; min-height: 9px; border-radius: 99px; background: #30D158; }
+.dot.warn { background: #FFD60A; }
+.dot.off { background: #8E8E93; }
+.rule { min-height: 1px; background: alpha(white, 0.14); }
+.card { padding: 14px; border-radius: 14px; background: alpha(white, 0.07); border: 1px solid alpha(white, 0.18); box-shadow: none; color: white; }
+.card-title { font-size: 17px; font-weight: 800; }
+.strong { font-weight: 700; color: alpha(white, 0.82); }
+.hint { font-size: 12px; font-weight: 600; color: alpha(white, 0.58); }
+.group-title { font-size: 12px; font-weight: 600; color: alpha(white, 0.55); }
+.group { background: alpha(white, 0.05); border-radius: 8px; }
+.group > separator { margin: 0 12px; background: alpha(white, 0.12); min-height: 1px; }
+.setting-row { padding: 5px 12px; min-height: 26px; font-weight: 500; }
+button.binding-row { padding: 4px 12px; min-height: 26px; font-weight: 500; background: transparent; border: none; border-radius: 6px; box-shadow: none; color: white; }
+button.binding-row:hover { background: alpha(white, 0.07); }
+.secondary { color: alpha(white, 0.55); }
+.key { padding: 1px 6px; border-radius: 4px; background: alpha(white, 0.14); font-size: 12px; }
+button.round { min-width: 20px; min-height: 20px; padding: 0; border-radius: 99px; background: white; color: #1c2420; border: none; box-shadow: none; }
+button.round:disabled { opacity: 0.35; }
+button.soft, menubutton.soft > button { padding: 3px 12px; min-height: 22px; border-radius: 7px; background: alpha(white, 0.10); color: white; border: none; box-shadow: none; font-weight: 600; font-size: 12px; }
+button.soft:hover, menubutton.soft > button:hover { background: alpha(white, 0.17); }
+menubutton.profile > button { border-radius: 99px; border: 1px solid alpha(white, 0.18); font-size: 11px; font-weight: 800; }
+
+/* sliders */
+scale.snek { padding: 6px 0; min-height: 16px; }
+scale.snek > trough { min-height: 6px; border-radius: 99px; background: alpha(white, 0.12); }
+scale.snek > trough > highlight { min-height: 6px; border-radius: 99px; background: #0A84FF; }
+scale.snek > trough > slider { min-width: 20px; min-height: 14px; margin: -5px; border-radius: 99px; background: white; border: none; box-shadow: 0 1px 3px alpha(black, 0.4); }
+
+/* DPI stages */
+.stage { padding: 8px; border-radius: 10px; border: 1px solid transparent; }
+.markers { color: alpha(white, 0.72); font-family: monospace; font-size: 10px; font-weight: 700; }
+.stage button.stage-pick { padding: 4px 12px; min-height: 20px; border-radius: 99px; background: alpha(white, 0.05); border: 1px solid alpha(white, 0.16); box-shadow: none; color: white; font-weight: 500; }
+.stage scale.snek > trough > highlight { background: alpha(white, 0.80); }
+.stage entry { min-width: 64px; min-height: 22px; padding: 2px 6px; background: transparent; border: none; box-shadow: none; outline: none; }
+.stage entry:focus-within { background: alpha(black, 0.35); box-shadow: 0 0 0 1px alpha(white, 0.35); }
+.stage.s0 { border-color: alpha(#FF3B30, 0.35); background: alpha(#FF3B30, 0.10); }
+.stage.s0.active { border-color: alpha(#FF6B61, 0.95); box-shadow: 0 0 0 1px alpha(#FF6B61, 0.95), 0 0 12px alpha(#FF6B61, 0.30); background: alpha(#FF6B61, 0.24); }
+.stage.s0.active button.stage-pick { color: #FF6B61; background: alpha(#FF6B61, 0.18); border-color: alpha(#FF6B61, 0.95); }
+.stage.s0.active scale.snek > trough > highlight { background: #FF6B61; }
+.stage.s0.active .markers { color: #FF6B61; }
+.stage.s1 { border-color: alpha(#34C759, 0.35); background: alpha(#34C759, 0.10); }
+.stage.s1.active { border-color: alpha(#5BEB7E, 0.95); box-shadow: 0 0 0 1px alpha(#5BEB7E, 0.95), 0 0 12px alpha(#5BEB7E, 0.30); background: alpha(#5BEB7E, 0.24); }
+.stage.s1.active button.stage-pick { color: #5BEB7E; background: alpha(#5BEB7E, 0.18); border-color: alpha(#5BEB7E, 0.95); }
+.stage.s1.active scale.snek > trough > highlight { background: #5BEB7E; }
+.stage.s1.active .markers { color: #5BEB7E; }
+.stage.s2 { border-color: alpha(#0A84FF, 0.35); background: alpha(#0A84FF, 0.10); }
+.stage.s2.active { border-color: alpha(#4FA7FF, 0.95); box-shadow: 0 0 0 1px alpha(#4FA7FF, 0.95), 0 0 12px alpha(#4FA7FF, 0.30); background: alpha(#4FA7FF, 0.24); }
+.stage.s2.active button.stage-pick { color: #4FA7FF; background: alpha(#4FA7FF, 0.18); border-color: alpha(#4FA7FF, 0.95); }
+.stage.s2.active scale.snek > trough > highlight { background: #4FA7FF; }
+.stage.s2.active .markers { color: #4FA7FF; }
+.stage.s3 { border-color: alpha(#00C7BE, 0.35); background: alpha(#00C7BE, 0.10); }
+.stage.s3.active { border-color: alpha(#36F0E8, 0.95); box-shadow: 0 0 0 1px alpha(#36F0E8, 0.95), 0 0 12px alpha(#36F0E8, 0.30); background: alpha(#36F0E8, 0.24); }
+.stage.s3.active button.stage-pick { color: #36F0E8; background: alpha(#36F0E8, 0.18); border-color: alpha(#36F0E8, 0.95); }
+.stage.s3.active scale.snek > trough > highlight { background: #36F0E8; }
+.stage.s3.active .markers { color: #36F0E8; }
+.stage.s4 { border-color: alpha(#FFD60A, 0.35); background: alpha(#FFD60A, 0.10); }
+.stage.s4.active { border-color: alpha(#FFE35A, 0.95); box-shadow: 0 0 0 1px alpha(#FFE35A, 0.95), 0 0 12px alpha(#FFE35A, 0.30); background: alpha(#FFE35A, 0.24); }
+.stage.s4.active button.stage-pick { color: #FFE35A; background: alpha(#FFE35A, 0.18); border-color: alpha(#FFE35A, 0.95); }
+.stage.s4.active scale.snek > trough > highlight { background: #FFE35A; }
+.stage.s4.active .markers { color: #FFE35A; }
+
+/* quick panel */
+.quick-panel { background: #1E2530; }
+.quick-panel button.action { padding: 7px 12px; border-radius: 9px; background: alpha(white, 0.05); border: 1px solid alpha(white, 0.10); box-shadow: none; color: white; font-weight: 700; }
+.quick-panel button.action:hover { background: alpha(white, 0.11); }
+.quick-panel button.quick-stage { padding: 7px 4px; border-radius: 99px; background: alpha(white, 0.06); border: 1px solid alpha(white, 0.16); box-shadow: none; color: white; font-weight: 800; }
+.quick-panel button.quick-stage.active { background: alpha(#0A84FF, 0.25); border-color: #0A84FF; color: #3D9DFF; }
+
+/* colour picker */
+button.orb { min-width: 28px; min-height: 28px; padding: 0; border-radius: 99px; border: 1.5px solid alpha(white, 0.82); }
+menubutton.orb > button { min-width: 28px; min-height: 28px; padding: 0; border-radius: 99px; border: 1.5px solid alpha(white, 0.82); }
+button.swatch { min-width: 20px; min-height: 20px; padding: 0; border-radius: 99px; border: 1px solid alpha(white, 0.35); box-shadow: none; }
+.mono { font-family: monospace; font-weight: 700; }
+.quick-panel .toggle-row { padding: 5px 13px; border-radius: 9px; background: alpha(white, 0.05); border: 1px solid alpha(white, 0.10); font-weight: 700; }
+window.opensnek .sidebar-pane { background: transparent; box-shadow: none; }
+window.opensnek overlay-split-view.collapsed .sidebar-pane, window.opensnek .sidebar-pane.background { background: #0E1218; }
+togglebutton.soft:checked, button.soft:checked { background: #0A84FF; }
