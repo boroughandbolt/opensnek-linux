@@ -18,7 +18,21 @@ Download `opensnek-linux-….tar.gz` from the [releases page](https://github.com
 
 To update, download the newest `opensnek-linux-….tar.gz` from the [releases page](https://github.com/boroughandbolt/opensnek-linux/releases), extract it and run its `packaging/install.sh`. Then quit OpenSnek from its tray icon and open it again. Your settings are kept. `sha256sum -c SHA256SUMS` checks that a download arrived undamaged.
 
-Needs Python 3.11 or newer, GTK 4, libadwaita 1.7 or newer and PyGObject (Arch: `gtk4 libadwaita python-gobject`).
+## Requirements
+
+Python 3.11 or newer, libadwaita 1.7 or newer, GTK 4, PyGObject and librsvg. The installer checks these first. If something is missing it names the packages to install, and if your distribution is too old it says so. Either way it then changes nothing.
+
+| Distribution | New enough | Too old | Packages |
+|---|---|---|---|
+| Arch and based on it | yes | | `gtk4 libadwaita python-gobject librsvg` |
+| Fedora | 42 and newer | 41 and older | `gtk4 libadwaita python3-gobject librsvg2` |
+| Debian | 13 and newer | 12 and older | `python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common` |
+| Ubuntu | 25.04 and newer | 24.10 and older, including 24.04 LTS and Linux Mint 22 | as Debian |
+| openSUSE | Tumbleweed, Leap 16 | Leap 15 | `python3-gobject typelib-1_0-Gtk-4_0 typelib-1_0-Adw-1` |
+| Alpine | 3.22 and newer | 3.21 and older | `py3-gobject3 gtk4.0 libadwaita librsvg` |
+| RHEL, Rocky, AlmaLinux, CentOS Stream | | 10 and older | |
+
+"New enough" means the distribution has the right versions, not that OpenSnek has been tried on it. USB devices also need systemd-logind or elogind, which nearly every desktop has.
 
 ## Tested on
 
@@ -71,6 +85,8 @@ OpenSnek never runs as administrator, contains no internet code, and reads keys 
 Settings live in `~/.config/opensnek`. The first time OpenSnek reads a mouse it saves the buttons as they were to `original-buttons-<model>.json`, and never overwrites that file.
 
 ## Development
+
+`requirements.py` is the check the installer runs.
 
 `python3 -m unittest discover -s tests -t .` runs the tests against simulated devices and a stand-in for the Bluetooth service. Expected values marked "upstream" come from OpenSnek's own tests.
 

@@ -4,10 +4,9 @@ set -eu
 source=$(dirname "$(dirname "$(readlink -f "$0")")")
 data=${XDG_DATA_HOME:-$HOME/.local/share}
 target=$data/opensnek
-python3 -c 'import gi; gi.require_version("Gtk", "4.0"); gi.require_version("Adw", "1"); from gi.repository import Adw' || {
-    echo "OpenSnek needs GTK 4, libadwaita and PyGObject. On Arch: sudo pacman -S gtk4 libadwaita python-gobject" >&2
-    exit 1
-}
+# Checked before anything is copied, so a computer that cannot run this version keeps what it has.
+command -v python3 >/dev/null || { echo "OpenSnek needs Python 3.11 or newer. Nothing was installed." >&2; exit 1; }
+python3 "$source/opensnek/requirements.py" --notes || { printf '\nNothing was installed.\n' >&2; exit 1; }
 mkdir -p "$target" "$HOME/.local/bin" "$data/applications" "$data/icons/hicolor/512x512/apps"
 rm -rf "$target/opensnek" "$target/packaging"
 cp -r "$source/opensnek" "$source/packaging" "$source/opensnek.sh" "$source/LICENSE" "$source/README.md" "$target/"
