@@ -88,6 +88,8 @@ class DpiTests(unittest.TestCase):
 
     def test_passive_event(self):  # upstream
         self.assertEqual(parse_dpi_event(bytes([5, 2, 3, 0x20, 3, 0x20, 0, 0]), 18000), (800, 800))
+        self.assertEqual(parse_dpi_event(bytes([5, 5, 2, 3, 0x20, 3, 0x20, 0, 0]), 18000), (800, 800))  # Bluetooth
+        self.assertIsNone(parse_dpi_event(bytes([5, 5, 0x10, 0, 0, 0, 0, 0, 0]), 18000))  # Bluetooth, sent all the time while the mouse moves
         self.assertIsNone(parse_dpi_event(bytes([1, 2, 3, 0x20, 3, 0x20]), 18000))
         self.assertIsNone(parse_dpi_event(bytes([5, 2, 0xFF, 0xFF, 0xFF, 0xFF]), 18000))
 

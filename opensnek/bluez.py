@@ -1,12 +1,14 @@
 """Finds Bluetooth mice through BlueZ, the Linux Bluetooth service, and exchanges messages with them.
 
-Only the settings service that Razer mice announce is used. Mouse movement, clicks and keys never pass through it."""
+Settings go through the service that Razer mice announce for them; mouse movement, clicks and keys never pass through it.
+`event_paths` is the mouse's ordinary input, where it also announces a new DPI. Everything else read there is dropped."""
 
 import os
 import re
 import select
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from gi.repository import Gio, GLib
 
@@ -26,12 +28,30 @@ class FoundBluetoothDevice:
     path: str                 # BlueZ object of the mouse
     write_path: str = field(repr=False)
     notify_path: str = field(repr=False)
+    address: str = field(repr=False, default="")
     connection = "Bluetooth"
-    event_paths = ()
+
+    @property
+    def event_paths(self):
+        return input_nodes(self.address)
 
     @property
     def profile(self):
         return BLUETOOTH_PROFILES.get(self.product_id)
+
+
+def input_nodes(address, sysfs="/sys/class/hidraw", dev="/dev"):
+    """The input node of the connected mouse with this address, if it can announce DPI changes."""
+    found = []
+    for node in sorted(Path(sysfs).glob("hidraw*")) if address else ():
+        try:
+            uevent = dict(line.split("=", 1) for line in (node / "device/uevent").read_text().splitlines() if "=" in line)
+            if uevent.get("HID_ID", "").startswith("0005:") and uevent.get("HID_UNIQ", "").lower() == address.lower() \
+                    and b"\x85\x05" in (node / "device/report_descriptor").read_bytes():
+                found.append(f"{dev}/{node.name}")
+        except OSError:  # just disconnected
+            continue
+    return tuple(found)
 
 
 def find_devices(objects):
@@ -51,7 +71,7 @@ def find_devices(objects):
         if WRITE in channels and NOTIFY in channels:
             product = int(ids[2], 16)
             profile = BLUETOOTH_PROFILES.get(product)
-            found.append(FoundBluetoothDevice(product, profile.name if profile else f"Razer device {product:04X}", path, channels[WRITE], channels[NOTIFY]))
+            found.append(FoundBluetoothDevice(product, profile.name if profile else f"Razer device {product:04X}", path, channels[WRITE], channels[NOTIFY], device.get("Address", "")))
     return found
 
 

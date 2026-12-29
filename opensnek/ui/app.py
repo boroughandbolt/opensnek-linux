@@ -53,6 +53,14 @@ class Desktop:
         self.store.data["keep_running"] = on
         self.store.save()
 
+    @property
+    def dpi_popup(self):
+        return self.store.data.get("dpi_popup", True)
+
+    def set_dpi_popup(self, on):
+        self.store.data["dpi_popup"] = on
+        self.store.save()
+
 
 def cancel_timer(timer):
     if GLib.MainContext.default().find_source_by_id(timer):
@@ -71,7 +79,7 @@ class App(Adw.Application):
         super().__init__(application_id="io.github.opensnek.Linux", flags=flags)
         self.demo, self.background = demo, background
         self.store = store
-        self.window = self.quick = self.tray = None
+        self.window = self.quick = self.tray = self.popup = None
         self.event_sources, self.event_device = [], None
 
     def do_startup(self):
@@ -88,6 +96,8 @@ class App(Adw.Application):
             self.store, (lambda: DEMO_DEVICES) if self.demo else self._discover, open_demo if self.demo else open_mouse,
             lambda function, *args: GLib.idle_add(lambda: function(*args) and False),
             lambda ms, callback: GLib.timeout_add(ms, lambda: callback() and False), cancel_timer)
+        if self.get_dbus_connection():
+            self.popup = Popup(self.get_dbus_connection())
         self.controller.listen(self._changed)
         self.controller.poll()
         GLib.timeout_add_seconds(2, lambda: self.controller.poll() or True)
@@ -107,7 +117,8 @@ class App(Adw.Application):
     def _follow_dpi(self):
         """Ask for the DPI while it is on screen, unless the mouse announces changes itself."""
         visible = any(w is not None and w.get_visible() for w in (self.window, self.quick))
-        if visible and not self.event_sources and not self.demo:
+        announced = self.event_sources and self.event_device.connection == "USB"  # over Bluetooth not known for every model
+        if visible and not announced and not self.demo:
             self.controller.refresh_live()
 
     def _pause_when_locked(self):
@@ -163,6 +174,8 @@ class App(Adw.Application):
                 self.tray.set_tooltip(f"{c.device.name}{dpi}{battery}")
             else:
                 self.tray.set_tooltip("OpenSnek")
+        if event == "dpi_button" and self.popup and self.desktop.dpi_popup:
+            self.popup.show(describe(c.state.stages))
         if event == "state":
             self._watch_dpi_button()
 
@@ -203,6 +216,7 @@ class App(Adw.Application):
         Adw.Application.do_shutdown(self)
 
 
+from .popup import Popup, describe  # noqa: E402
 from .quick import QuickPanel  # noqa: E402
 from .tray import Tray  # noqa: E402
 from .window import MainWindow  # noqa: E402

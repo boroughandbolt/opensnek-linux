@@ -186,6 +186,8 @@ def is_profile_switch(report):
 
 def parse_dpi_event(report, max_dpi):
     """Input report 05 02 <x hi> <x lo> <y hi> <y lo>, sent when the DPI button is pressed."""
+    if report[:3] == b"\x05\x05\x02":  # over Bluetooth the report number comes twice
+        report = report[1:]
     if len(report) < 6 or report[0] != 0x05 or report[1] != 0x02:
         return None
     x, y = report[2] << 8 | report[3], report[4] << 8 | report[5]

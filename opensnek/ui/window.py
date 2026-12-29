@@ -10,7 +10,7 @@ from ..profiles import ALL_PROFILES, MAX_STAGES, threshold_percent
 from ..protocol import LIGHTING_EFFECTS
 from .binding_dialog import BindingDialog
 from .widgets import (STAGE_COLORS, DynamicStyle, battery, battery_icon, box, button, card, clear, color_orb, dpi_slider, dropdown, group, hex_color,
-                      icon, icon_texture, label, mouse_icon, segmented, slider, spacer, switch, wrapped)
+                      icon, icon_texture, label, mouse_icon, segmented, slider, spacer, spinner, switch, wrapped)
 
 UDEV_COMMAND = "sudo install -Dm644 {path} /etc/udev/rules.d/70-opensnek.rules && sudo udevadm control --reload && sudo udevadm trigger --subsystem-match=hidraw --action=add"
 
@@ -203,8 +203,7 @@ class MainWindow(Adw.ApplicationWindow):
         status = self.controller.status
         if status == "loading":
             self.detail.append(self._overview("Connecting", "warn"))
-            spinner = Adw.Spinner(width_request=36, height_request=36)
-            self.detail.append(box(True, 14, [spinner, label(f"Loading {self.controller.device.name}", "card-title", xalign=0.5),
+            self.detail.append(box(True, 14, [spinner(36), label(f"Loading {self.controller.device.name}", "card-title", xalign=0.5),
                                               label("Reading device settings and preparing controls.", "hint", xalign=0.5)], ["card"], margin_top=8))
         elif status == "permission" and self.controller.device.connection == "Bluetooth":
             self.detail.append(self._overview("Permission needed", "warn"))
@@ -779,7 +778,8 @@ class MainWindow(Adw.ApplicationWindow):
         if d.has_tray:
             rows.append(box(False, 8, [label("Keep running in the tray when the window closes"), spacer(), switch(d.keep_running, d.set_keep_running)], ["setting-row"]))
         self.detail.append(label("Settings", "device-title"))
-        self.detail.append(card("General", group("Startup", rows)))
+        popup = box(False, 8, [label("Show the new DPI when you press the DPI button", wrap=True), spacer(), switch(d.dpi_popup, d.set_dpi_popup)], ["setting-row"])
+        self.detail.append(card("General", group("Startup", rows), group("Pop-up", [popup])))
         if RELEASES_URL:
             self.detail.append(card("Updates", wrapped("New versions are published on GitHub. OpenSnek does not go online, so it cannot tell you when there is one.", "hint"),
                                     box(False, 0, [Gtk.LinkButton(uri=RELEASES_URL, label="Open the download page")])))

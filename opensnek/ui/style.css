@@ -92,4 +92,10 @@ button.swatch { min-width: 20px; min-height: 20px; padding: 0; border-radius: 99
 .quick-panel .toggle-row { padding: 5px 13px; border-radius: 9px; background: alpha(white, 0.05); border: 1px solid alpha(white, 0.10); font-weight: 700; }
 window.opensnek .sidebar-pane { background: transparent; box-shadow: none; }
 window.opensnek overlay-split-view.collapsed .sidebar-pane, window.opensnek .sidebar-pane.background { background: #0E1218; }
+/* the toggle group of libadwaita 1.7, for older versions */
+box.segmented { padding: 3px; border-radius: 9px; background: alpha(white, 0.10); }
+box.segmented > button { min-height: 28px; padding: 0 8px; border-radius: 6px; background: none; }
+box.segmented > button + button { margin-left: 4px; }
+box.segmented > button:hover { background: alpha(white, 0.07); }
+box.segmented > button:checked { background: alpha(white, 0.20); }
 togglebutton.soft:checked, button.soft:checked { background: #0A84FF; }

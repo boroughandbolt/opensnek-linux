@@ -11,20 +11,20 @@ if __name__ == "__main__":  # load nothing from the folder this file is in
     sys.path[:] = [p for p in sys.path if os.path.realpath(p) != os.path.dirname(os.path.realpath(__file__))]
 
 PYTHON = (3, 11)
-ADWAITA = (1, 7)  # Adw.ToggleGroup; brings a new enough GTK with it
+ADWAITA = (1, 5)  # Adw.AlertDialog; brings a new enough GTK with it
 
 # family: (command that installs the packages, first release that is new enough)
 FAMILIES = {
     "arch": ("sudo pacman -S --needed gtk4 libadwaita python-gobject librsvg", ""),
-    "fedora": ("sudo dnf install gtk4 libadwaita python3-gobject librsvg2", "Fedora 42"),
+    "fedora": ("sudo dnf install gtk4 libadwaita python3-gobject librsvg2", "Fedora 40"),
     "debian": ("sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common", "Debian 13"),
-    "ubuntu": ("sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common", "Ubuntu 25.04"),
+    "ubuntu": ("sudo apt install python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 librsvg2-common", "Ubuntu 24.04"),
     "suse": ("sudo zypper install python3-gobject typelib-1_0-Gtk-4_0 typelib-1_0-Adw-1", "openSUSE Leap 16 or Tumbleweed"),
-    "alpine": ("doas apk add python3 py3-gobject3 gtk4.0 libadwaita librsvg", "Alpine 3.22"),
+    "alpine": ("doas apk add python3 py3-gobject3 gtk4.0 libadwaita librsvg", "Alpine 3.20"),
     "void": ("sudo xbps-install python3-gobject gtk4 libadwaita librsvg", ""),
 }
-OLD_CODENAMES = {"focal", "jammy", "noble", "oracular", "buster", "bullseye", "bookworm"}  # Ubuntu, Debian and what is built on them
-OLD_RELEASES = {"fedora": (42,), "alpine": (3, 22), "opensuse-leap": (16,)}  # the first that is not too old
+OLD_CODENAMES = {"focal", "jammy", "buster", "bullseye", "bookworm"}  # Ubuntu, Debian and what is built on them
+OLD_RELEASES = {"fedora": (40,), "alpine": (3, 20), "opensuse-leap": (16,)}  # the first that is not too old
 SVG = b'<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><path d="M0 0h4v4H0z"/></svg>'
 
 
@@ -63,7 +63,7 @@ def is_too_old(system):
     """True for releases known to ship a libadwaita that is too old, so that installing packages cannot help."""
     if OLD_CODENAMES & {system.get(key) for key in ("VERSION_CODENAME", "UBUNTU_CODENAME", "DEBIAN_CODENAME")}:
         return True
-    if system.get("PLATFORM_ID", "") in ("platform:el8", "platform:el9", "platform:el10"):
+    if system.get("PLATFORM_ID", "") in ("platform:el8", "platform:el9"):
         return True
     version = numbers(system.get("VERSION_ID", ""))
     return bool(version) and version < OLD_RELEASES.get(system.get("ID"), ())
@@ -122,7 +122,7 @@ def explain(problems, system):
     if too_old:
         lines.append("%s is not supported: its libadwaita is older than %d.%d." % ((name,) + ADWAITA))
         if system.get("PLATFORM_ID", "").startswith("platform:el"):
-            lines.append("No release of it is new enough so far.")
+            lines.append("The first release that works is 10.")
         elif first:
             lines.append("The first release that works is %s, or a system built on it." % first)
     elif any(newer for _, newer in problems):
@@ -130,7 +130,7 @@ def explain(problems, system):
     elif command:
         lines += ["Install what is missing, then try again:", "", "  " + command]
     else:
-        lines.append("Install Python 3.11 or newer, libadwaita 1.7 or newer, GTK 4, PyGObject and librsvg, then try again.")
+        lines.append("Install Python 3.11 or newer, libadwaita 1.5 or newer, GTK 4, PyGObject and librsvg, then try again.")
     return "\n".join(lines)
 
 

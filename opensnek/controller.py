@@ -42,7 +42,7 @@ class Controller:
     # -- listeners
 
     def listen(self, callback):
-        """callback(event, detail) with event in state, devices, dpi, battery, buttons, effect, busy, error, saved."""
+        """callback(event, detail) with event in state, devices, dpi, dpi_button, battery, buttons, effect, busy, error, saved."""
         self._listeners.append(callback)
 
     def _emit(self, event, detail=None):
@@ -186,6 +186,7 @@ class Controller:
         self.state = replace(self.state, dpi=pair[0], dpi_y=pair[1], stages=replace(stages, active=active))
         if changed:
             self._emit("dpi")
+            self._emit("dpi_button")
 
     def onboard_event(self):
         """The profile button on the mouse was pressed."""

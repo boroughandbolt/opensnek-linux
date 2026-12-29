@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from opensnek import bluez
 from opensnek.bindings import Binding, default_block
 from opensnek.device import Mouse, Stages
 from opensnek.profiles import BASILISK_V3_X
@@ -85,6 +86,18 @@ class DiscoveryTests(unittest.TestCase):
                 (root / "class" / f"hidraw{i}" / "device").symlink_to(hid)
             found = discover(root / "class")
         self.assertEqual([(d.control_path, d.event_paths) for d in found], [("/dev/hidraw0", ("/dev/hidraw1",))])
+
+    def test_bluetooth_input_node(self):
+        with tempfile.TemporaryDirectory() as root:
+            for i, (ids, address, descriptor) in enumerate([
+                    ("0005:0000068E:000000BA", "aa:bb:cc:dd:ee:ff", b"\x85\x05"), ("0005:0000068E:000000BA", "11:22:33:44:55:66", b"\x85\x05"),
+                    ("0005:0000068E:000000BA", "aa:bb:cc:dd:ee:ff", b"\x05\x01"), ("0003:00001532:000000B9", "aa:bb:cc:dd:ee:ff", b"\x85\x05")]):
+                node = Path(root, f"hidraw{i}", "device")
+                node.mkdir(parents=True)
+                (node / "uevent").write_text(f"HID_ID={ids}\nHID_NAME=Thing\nHID_UNIQ={address}\n")
+                (node / "report_descriptor").write_bytes(descriptor)
+            self.assertEqual(bluez.input_nodes("AA:BB:CC:DD:EE:FF", root), ("/dev/hidraw0",))
+            self.assertEqual(bluez.input_nodes("", root), ())
 
 
 class StoreTests(unittest.TestCase):

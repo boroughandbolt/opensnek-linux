@@ -168,7 +168,17 @@ class ControllerTests(unittest.TestCase):
     def test_dpi_button(self):
         self.c.dpi_event((3200, 3200))
         self.assertEqual(self.c.state.stages.active, 2)
-        self.assertEqual(self.h.events, [("dpi", None)])
+        self.assertEqual(self.h.events, [("dpi", None), ("dpi_button", None)])
+
+    def test_dpi_button_is_told_from_everything_else(self):
+        self.c.dpi_event((3200, 3200))
+        self.h.events.clear()
+        self.c.dpi_event((3200, 3200))  # announced twice
+        self.c.dpi_event((450, 450))    # a button that lowers the DPI while held
+        self.c.select_stage(0)          # chosen in the window
+        self.h.settle()
+        self.c.dpi_event(self.c.state.stages.pairs[0])  # the mouse confirms it
+        self.assertNotIn(("dpi_button", None), self.h.events)
 
 
 class SeveralDevicesTests(unittest.TestCase):

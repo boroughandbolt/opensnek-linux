@@ -18,18 +18,20 @@ SYSTEMS = {  # name: (os-release, family, known to be too old)
     "Debian 12": ('ID=debian\nVERSION_ID="12"\nVERSION_CODENAME=bookworm', "debian", True),
     "Debian 13": ('ID=debian\nVERSION_ID="13"\nVERSION_CODENAME=trixie', "debian", False),
     "Debian testing": ("ID=debian\nVERSION_CODENAME=forky", "debian", False),
-    "Ubuntu 24.04": ('ID=ubuntu\nID_LIKE=debian\nVERSION_ID="24.04"\nVERSION_CODENAME=noble\nUBUNTU_CODENAME=noble', "ubuntu", True),
+    "Ubuntu 22.04": ('ID=ubuntu\nID_LIKE=debian\nVERSION_ID="22.04"\nVERSION_CODENAME=jammy\nUBUNTU_CODENAME=jammy', "ubuntu", True),
+    "Ubuntu 24.04": ('ID=ubuntu\nID_LIKE=debian\nVERSION_ID="24.04"\nVERSION_CODENAME=noble\nUBUNTU_CODENAME=noble', "ubuntu", False),
     "Ubuntu 26.04": ('ID=ubuntu\nID_LIKE=debian\nVERSION_ID="26.04"\nVERSION_CODENAME=resolute\nUBUNTU_CODENAME=resolute', "ubuntu", False),
-    "Linux Mint 22": ('ID=linuxmint\nID_LIKE="ubuntu debian"\nVERSION_ID="22"\nVERSION_CODENAME=wilma\nUBUNTU_CODENAME=noble', "ubuntu", True),
+    "Linux Mint 22": ('ID=linuxmint\nID_LIKE="ubuntu debian"\nVERSION_ID="22"\nVERSION_CODENAME=wilma\nUBUNTU_CODENAME=noble', "ubuntu", False),
     "LMDE 7": ('ID=linuxmint\nID_LIKE=debian\nVERSION_ID="7"\nVERSION_CODENAME=gigi\nDEBIAN_CODENAME=trixie', "debian", False),
-    "Fedora 41": ("ID=fedora\nVERSION_ID=41\nPLATFORM_ID=platform:f41", "fedora", True),
-    "Fedora 42": ("ID=fedora\nVERSION_ID=42\nPLATFORM_ID=platform:f42", "fedora", False),
-    "Rocky Linux 10": ('ID=rocky\nID_LIKE="rhel centos fedora"\nVERSION_ID="10.0"\nPLATFORM_ID="platform:el10"', "fedora", True),
+    "Fedora 39": ("ID=fedora\nVERSION_ID=39\nPLATFORM_ID=platform:f39", "fedora", True),
+    "Fedora 40": ("ID=fedora\nVERSION_ID=40\nPLATFORM_ID=platform:f40", "fedora", False),
+    "Rocky Linux 9": ('ID=rocky\nID_LIKE="rhel centos fedora"\nVERSION_ID="9.6"\nPLATFORM_ID="platform:el9"', "fedora", True),
+    "Rocky Linux 10": ('ID=rocky\nID_LIKE="rhel centos fedora"\nVERSION_ID="10.0"\nPLATFORM_ID="platform:el10"', "fedora", False),
     "openSUSE Leap 15.6": ('ID="opensuse-leap"\nID_LIKE="suse opensuse"\nVERSION_ID="15.6"', "suse", True),
     "openSUSE Leap 16.0": ('ID="opensuse-leap"\nID_LIKE="suse opensuse"\nVERSION_ID="16.0"', "suse", False),
     "openSUSE Tumbleweed": ('ID="opensuse-tumbleweed"\nID_LIKE="opensuse suse"\nVERSION_ID="20261220"', "suse", False),
-    "Alpine 3.21": ("ID=alpine\nVERSION_ID=3.21.3", "alpine", True),
-    "Alpine 3.22": ("ID=alpine\nVERSION_ID=3.22.0", "alpine", False),
+    "Alpine 3.19": ("ID=alpine\nVERSION_ID=3.19.9", "alpine", True),
+    "Alpine 3.20": ("ID=alpine\nVERSION_ID=3.20.0", "alpine", False),
     "Something Else": ("ID=else", None, False),
 }
 
@@ -41,7 +43,7 @@ def system(name):
         return r.read_os_release([str(Path(folder, "none")), str(path)])
 
 
-def pretend_gi(folder, version=(1, 7), svg=True, adw=True, gtk=True):
+def pretend_gi(folder, version=(1, 5), svg=True, adw=True, gtk=True):
     """A stand-in for PyGObject that reports the wanted versions."""
     package = Path(folder, "gi")
     package.mkdir()
@@ -80,8 +82,8 @@ class RequirementsTests(unittest.TestCase):
                     self.assertNotIn("sudo", text)
                 elif family:
                     self.assertIn(r.FAMILIES[family][0], text)
-        self.assertIn("Ubuntu 25.04", r.explain(missing, system("Linux Mint 22")))
-        self.assertIn("No release of it", r.explain(missing, system("Rocky Linux 10")))
+        self.assertIn("Ubuntu 24.04", r.explain(missing, system("Ubuntu 22.04")))
+        self.assertIn("works is 10", r.explain(missing, system("Rocky Linux 9")))
         self.assertIn("Update Debian 13", r.explain([("old", True)], system("Debian 13")))
 
     def test_damaged_or_absent_os_release(self):
@@ -109,12 +111,12 @@ class RequirementsTests(unittest.TestCase):
             return done.returncode, done.stderr, old.exists(), sum(1 for f in home.rglob("*") if f.is_file())
 
     def test_installs_where_it_can_run(self):
-        code, error, old_left, files = self.install(version=(1, 7))
+        code, error, old_left, files = self.install(version=(1, 5))
         self.assertEqual((code, error, old_left), (0, "", False))
         self.assertGreater(files, 20)
 
     def test_refuses_and_touches_nothing_elsewhere(self):
-        for problem, versions in {"This is 1.6": {"version": (1, 6)}, "This is 0.9": {"version": (0, 9)}, "SVG": {"svg": False},
+        for problem, versions in {"This is 1.4": {"version": (1, 4)}, "This is 0.9": {"version": (0, 9)}, "SVG": {"svg": False},
                                   "libadwaita is missing": {"adw": False}, "GTK 4 is missing": {"gtk": False}}.items():
             with self.subTest(problem):
                 code, error, old_left, files = self.install(**versions)

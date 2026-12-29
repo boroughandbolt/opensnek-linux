@@ -171,6 +171,8 @@ def dpi_slider(maximum, value, on_change):
 
 def segmented(options, active, on_change):
     """options: [(value, label)]"""
+    if not hasattr(Adw, "ToggleGroup"):  # libadwaita before 1.7
+        return _linked_buttons(options, active, on_change)
     group = Adw.ToggleGroup(css_classes=["segmented"], valign=Gtk.Align.CENTER)
     for value, text in options:
         group.add(Adw.Toggle(name=str(value), label=text))
@@ -178,6 +180,23 @@ def segmented(options, active, on_change):
     values = {str(value): value for value, _ in options}
     group.connect("notify::active-name", lambda g, _: g.get_active_name() in values and on_change(values[g.get_active_name()]))
     return group
+
+
+def _linked_buttons(options, active, on_change):
+    """What `segmented` shows where libadwaita has no toggle group yet."""
+    row, first = box(classes=["segmented"], valign=Gtk.Align.CENTER), None
+    for value, text in options:
+        toggle = Gtk.ToggleButton(label=text, group=first, active=value == active, hexpand=True, css_classes=["flat"])
+        toggle.connect("toggled", lambda t, v=value: t.get_active() and on_change(v))
+        first = first or toggle
+        row.append(toggle)
+    return row
+
+
+def spinner(size):
+    if hasattr(Adw, "Spinner"):  # libadwaita 1.6
+        return Adw.Spinner(width_request=size, height_request=size)
+    return Gtk.Spinner(spinning=True, width_request=size, height_request=size, halign=Gtk.Align.CENTER)
 
 
 def dropdown(options, active, on_change):
